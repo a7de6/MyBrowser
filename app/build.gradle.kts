@@ -2,8 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.ksp)
-    alias(libs.plugins.jetbrains.kotlin.compose)
-
+    // REMOVED: alias(libs.plugins.jetbrains.kotlin.compose)
 }
 
 android {
@@ -21,7 +20,11 @@ android {
         }
     }
 
-    // Build Types
+    // ENABLE COMPOSE HERE (Standard AGP way)
+    buildFeatures {
+        compose = true
+    }
+
     buildTypes {
         debug {
             isDebuggable = true
@@ -32,15 +35,12 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            signingConfig = signingConfigs.getByName("release") // Will fail if no keystore; see note below
+            signingConfig = signingConfigs.getByName("release")
         }
     }
 
-    // Signing Config (Placeholder - GitHub Action usually injects this via secrets/env vars)
-    // For local debug builds, 'debug' signing config is auto-used.
     signingConfigs {
         create("release") {
-            // These will be set by GitHub Action environment variables or omitted for debug
             storeFile = file(System.getenv("KEYSTORE_PATH") ?: "none.jks")
             storePassword = System.getenv("KEYSTORE_PASSWORD") ?: "dummy"
             keyAlias = System.getenv("KEY_ALIAS") ?: "dummy"
@@ -61,8 +61,9 @@ android {
         )
     }
 
+    // CONFIGURE COMPILER VERSION HERE (Matches Kotlin 1.9.23)
     composeOptions {
-        kotlinCompilerExtensionVersion = "1.5.12" // Matches Kotlin 1.9.23
+        kotlinCompilerExtensionVersion = "1.5.13"
     }
 
     packagingOptions {
@@ -99,7 +100,7 @@ dependencies {
     implementation(libs.compose.foundation)
     implementation(libs.compose.animation)
     implementation(libs.compose.navigation)
-    implementation(libs.compose.ui.tooling) // Debug tools
+    implementation(libs.compose.ui.tooling)
 
     // Coil
     implementation(libs.coil.compose)
