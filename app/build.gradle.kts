@@ -2,7 +2,6 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.ksp)
-    // REMOVED: alias(libs.plugins.jetbrains.kotlin.compose)
 }
 
 android {
@@ -20,7 +19,6 @@ android {
         }
     }
 
-    // ENABLE COMPOSE HERE (Standard AGP way)
     buildFeatures {
         compose = true
     }
@@ -35,16 +33,6 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            signingConfig = signingConfigs.getByName("release")
-        }
-    }
-
-    signingConfigs {
-        create("release") {
-            storeFile = file(System.getenv("KEYSTORE_PATH") ?: "none.jks")
-            storePassword = System.getenv("KEYSTORE_PASSWORD") ?: "dummy"
-            keyAlias = System.getenv("KEY_ALIAS") ?: "dummy"
-            keyPassword = System.getenv("KEY_PASSWORD") ?: "dummy"
         }
     }
 
@@ -61,7 +49,6 @@ android {
         )
     }
 
-    // CONFIGURE COMPILER VERSION HERE (Matches Kotlin 1.9.23)
     composeOptions {
         kotlinCompilerExtensionVersion = "1.5.13"
     }
@@ -74,23 +61,19 @@ android {
 }
 
 dependencies {
-    // Core Android
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.webkit)
 
-    // Room
     implementation(libs.room.runtime)
     implementation(libs.room.ktx)
     ksp(libs.room.compiler)
 
-    // DataStore
     implementation(libs.datastore.preferences)
     implementation(libs.datastore.core)
 
-    // Compose (BOM handles versions)
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)
     implementation(libs.compose.ui.graphics)
@@ -102,16 +85,12 @@ dependencies {
     implementation(libs.compose.navigation)
     implementation(libs.compose.ui.tooling)
 
-    // Coil
     implementation(libs.coil.compose)
 
-    // Accompanist
     implementation(libs.accompanist.permissions)
     implementation(libs.accompanist.systemuicontroller)
 
-    // Coroutines
     implementation(libs.kotlinx.coroutines.android)
 
-    // Okio
     implementation(libs.okio)
 }
