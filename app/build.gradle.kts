@@ -92,4 +92,6 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
 
     implementation(libs.okio)
+
+    implementation("com.google.android.material:material:1.11.0")
 }
