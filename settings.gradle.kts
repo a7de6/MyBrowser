@@ -25,11 +25,8 @@ dependencyResolutionManagement {
         google()
         mavenCentral()
     }
-    versionCatalogs {
-        create("libs") {
-            from(files("gradle/libs.versions.toml"))
-        }
-    }
+    // REMOVED: versionCatalogs { ... } block. 
+    // Gradle auto-loads gradle/libs.versions.toml as "libs" catalog.
 }
 
 rootProject.name = "MyBrowser"
