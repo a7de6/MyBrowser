@@ -1,0 +1,4 @@
+# Placeholder for AdBlock Hosts List
+# Download a real list (e.g., from https://github.com/StevenBlack/hosts) and replace this file content.
+# Format: 0.0.0.0 example.com
+0.0.0.0 placeholder.adblock.entry
