@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">MyBrowser</string>
+    <string name="app_name">Orbit</string>
     <string name="default_homepage">https://duckduckgo.com</string>
     <string name="search_engine_duckduckgo">DuckDuckGo</string>
     <string name="search_engine_google">Google</string>
