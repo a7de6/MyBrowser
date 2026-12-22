@@ -1,13 +1,16 @@
 package com.example.mybrowser.data
 
 import android.content.Context
+import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.PreferencesKeys
 import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.preferencesDataStore
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+
+// DataStore must be declared once at the top level of the file.
+private val Context.settingsDataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
 
 object SettingsKeys {
     val HOMEPAGE = stringPreferencesKey("homepage")
@@ -21,7 +24,7 @@ object SettingsKeys {
 
 class SettingsRepository(private val context: Context) {
 
-    private val dataStore = context.preferencesDataStore("settings")
+    private val dataStore: DataStore<Preferences> = context.settingsDataStore
 
     val homepage: Flow<String> = dataStore.data.map { it[SettingsKeys.HOMEPAGE] ?: "https://duckduckgo.com" }
     val searchEngine: Flow<String> = dataStore.data.map { it[SettingsKeys.SEARCH_ENGINE] ?: "duckduckgo" }
@@ -38,7 +41,7 @@ class SettingsRepository(private val context: Context) {
     suspend fun setSearchEngine(engine: String) {
         dataStore.edit { it[SettingsKeys.SEARCH_ENGINE] = engine }
     }
-    
+
     suspend fun setToolbarPosition(pos: String) {
         dataStore.edit { it[SettingsKeys.TOOLBAR_POSITION] = pos }
     }

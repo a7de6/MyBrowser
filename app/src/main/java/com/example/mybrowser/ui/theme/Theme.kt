@@ -1,16 +1,14 @@
 package com.example.mybrowser.ui.theme
 
-import android.content.Context
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.unit.dp
 import com.example.mybrowser.data.SettingsRepository
 
 private val DarkColorScheme = darkColorScheme(
@@ -43,8 +41,8 @@ fun Theme(
     content: @Composable () -> Unit
 ) {
     val context = LocalContext.current
-    val themeMode by settingsRepository.themeMode.observeAsState("system")
-    val accentColorHex by settingsRepository.accentColor.observeAsState("#0066FF")
+    val themeMode by settingsRepository.themeMode.collectAsState(initial = "system")
+    val accentColorHex by settingsRepository.accentColor.collectAsState(initial = "#0066FF")
 
     val isSystemDark = context.resources.configuration.uiMode.and(android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES
     val isDark = when (themeMode) {

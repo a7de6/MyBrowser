@@ -1,10 +1,9 @@
 package com.example.mybrowser.viewmodel
 
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.update
 
 class BrowserViewModel : ViewModel() {
 
@@ -27,14 +26,14 @@ class BrowserViewModel : ViewModel() {
     }
 
     fun onProgressChanged(progress: Int) {
-        _uiState.update { 
-            it.copy(progress = progress, isLoading = progress < 100) 
+        _uiState.update {
+            it.copy(progress = progress, isLoading = progress < 100)
         }
     }
 
     fun onPageFinished(url: String) {
-        _uiState.update { 
-            it.copy(url = url, isLoading = false, progress = 100, error = null) 
+        _uiState.update {
+            it.copy(url = url, isLoading = false, progress = 100, error = null)
         }
     }
 
